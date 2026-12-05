@@ -628,6 +628,18 @@
       return "ー";
     }
 
+    function describeMapMove(trail) {
+      if (trail.length < 2) return "履歴不足";
+      const prev = trail[trail.length - 2];
+      const cur = trail[trail.length - 1];
+      const dx = cur.x - prev.x;
+      const dy = cur.y - prev.y;
+      if (dx === 0 && dy === 0) return "変化なし";
+      const arrows = ["→", "↗", "↑", "↖", "←", "↙", "↓", "↘"];
+      const octant = Math.round(Math.atan2(dy, dx) / (Math.PI / 4));
+      return `${arrows[(octant + 8) % 8]} ΔX ${fmtNum(dx)} / ΔY ${fmtNum(dy)}`;
+    }
+
     function renderAll() {
       const d = state.data;
       if (!d) return;
@@ -702,8 +714,10 @@
       mg.innerHTML = "";
       MAP_CONFIGS.forEach(cfg => {
         const trail = snap.maps[cfg.key] || [];
-        const pt1dList = (state.tfMode === "4h1d" && snap1d && snap1d.maps[cfg.key]) ? snap1d.maps[cfg.key] : [];
-        const pt1d = pt1dList.length ? pt1dList[pt1dList.length - 1] : null;
+        const combined = state.tfMode === "4h1d";
+        const dailyTrail = combined ? (snap1d?.maps?.[cfg.key] || []) : [];
+        const moveTrail = combined ? dailyTrail : trail;
+        const moveLabel = combined || activeTf === "1d" ? "日足" : activeTf.toUpperCase();
         const cur = trail.length ? trail[trail.length - 1] : null;
 
         const card = document.createElement("div");
@@ -713,10 +727,11 @@
             <div class="map-title">${cfg.title}</div>
             <div class="map-coords">X:${cur ? fmtNum(cur.x) : "—"} / Y:${cur ? fmtNum(cur.y) : "—"}</div>
           </div>
-          <div class="svg-box">${buildMapSvg(cfg, trail, pt1d, activeTf)}</div>
+          <div class="svg-box">${buildMapSvg(cfg, trail, dailyTrail, activeTf)}</div>
           <div class="legend-row">
-            <span><span class="dot-ico" style="background:var(--accent)"></span>${activeTf.toUpperCase()}軌跡（直近${trail.length}本→大点が現在）</span>
-            ${pt1d ? `<span><span class="ring-ico"></span>日足現在地 (${fmtNum(pt1d.x)}, ${fmtNum(pt1d.y)})</span>` : ""}
+            <span><span class="dot-ico" style="background:var(--accent)"></span>${activeTf.toUpperCase()}軌跡（${trail.length}本・大点が最新）</span>
+            ${dailyTrail.length ? `<span><span class="ring-ico"></span>日足の破線（${dailyTrail.length}本・輪が最新）</span>` : ""}
+            <span class="map-move">${moveLabel} 直近2点の変化 ${describeMapMove(moveTrail)}</span>
           </div>
         `;
         mg.appendChild(card);
@@ -741,12 +756,30 @@
       bindTooltips();
     }
 
-    function buildMapSvg(cfg, trail, pt1d, tfLabel) {
+    function buildMapSvg(cfg, trail, dailyTrail, tfLabel) {
       const W = 400, H = 300, PAD = 34;
       const RANGE = 3.0;
       const sx = v => PAD + ((Math.max(-RANGE, Math.min(RANGE, v)) + RANGE) / (2 * RANGE)) * (W - 2 * PAD);
       const sy = v => (H - PAD) - ((Math.max(-RANGE, Math.min(RANGE, v)) + RANGE) / (2 * RANGE)) * (H - 2 * PAD);
       const cx = sx(0), cy = sy(0);
+
+      function directionArrow(points, color) {
+        if (points.length < 2) return "";
+        const prev = points[points.length - 2];
+        const cur = points[points.length - 1];
+        const x0 = sx(prev.x), y0 = sy(prev.y);
+        const dx = sx(cur.x) - x0, dy = sy(cur.y) - y0;
+        const distance = Math.hypot(dx, dy);
+        if (distance === 0) return "";
+        // 短い区間では最新点と重ならないよう、矢印を線の脇に置く。
+        const offset = distance < 22 ? 13 : 0;
+        const x = x0 + dx * 0.55 - offset * dy / distance;
+        const y = y0 + dy * 0.55 + offset * dx / distance;
+        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+        return `<path class="map-direction" d="M -8 0 H 0 M -5 -3.5 L 0 0 L -5 3.5" fill="none" stroke="${color}" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round" pointer-events="none"
+          transform="translate(${x} ${y}) rotate(${angle})"/>`;
+      }
 
       let grid = "";
       [-2, -1, 1, 2].forEach(g => {
@@ -773,12 +806,16 @@
           data-tip="${tfLabel.toUpperCase()} ${p.t} ｜ X:${fmtNum(p.x)} / Y:${fmtNum(p.y)}" style="cursor:pointer"/>`;
       });
 
-      // 日足ターゲットリング
-      let ringHtml = "";
-      if (pt1d) {
-        ringHtml = `<circle class="pt-hover" cx="${sx(pt1d.x)}" cy="${sy(pt1d.y)}" r="9.5" fill="none" stroke="var(--ring)" stroke-width="2.6" stroke-dasharray="4 2"
-          data-tip="日足(1D) ${pt1d.t} ｜ X:${fmtNum(pt1d.x)} / Y:${fmtNum(pt1d.y)}" style="cursor:pointer"/>`;
-      }
+      const dailyPath = dailyTrail.length > 1
+        ? `<polyline class="daily-trail" points="${dailyTrail.map(p => `${sx(p.x)},${sy(p.y)}`).join(" ")}"
+            fill="none" stroke="var(--ring)" stroke-width="1.8" stroke-dasharray="4 3" stroke-opacity="0.8"/>`
+        : "";
+      const dailyDots = dailyTrail.map((p, idx) => {
+        const latest = idx === dailyTrail.length - 1;
+        return `<circle class="pt-hover" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${latest ? 9.5 : 3}"
+          fill="${latest ? "none" : "var(--card-sub)"}" stroke="var(--ring)" stroke-width="${latest ? 2.6 : 1.5}"
+          data-tip="日足(1D) ${p.t} ｜ X:${fmtNum(p.x)} / Y:${fmtNum(p.y)}" style="cursor:pointer"/>`;
+      }).join("");
 
       return `
         <svg viewBox="0 0 ${W} ${H}">
@@ -796,9 +833,12 @@
           <text x="${cx}" y="${H-10}" text-anchor="middle" fill="var(--muted)" font-size="11">${cfg.yNeg}</text>
           <text x="${W-PAD}" y="${cy-6}" text-anchor="end" fill="var(--text)" font-size="11" font-weight="700">${cfg.xPos}</text>
           <text x="${PAD+2}" y="${cy-6}" text-anchor="start" fill="var(--muted)" font-size="11">${cfg.xNeg}</text>
+          ${dailyPath}
           ${pathHtml}
-          ${ringHtml}
+          ${directionArrow(trail, "var(--accent)")}
           ${dotsHtml}
+          ${directionArrow(dailyTrail, "var(--ring)")}
+          ${dailyDots}
         </svg>
       `;
     }
