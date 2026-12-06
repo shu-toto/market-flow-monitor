@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "mode": "live",
-  "updated_at_jst": "2026-12-07T05:00+09:00",
+  "updated_at_jst": "2026-12-07T05:57+09:00",
   "vix": {
     "value": 21.65,
     "level": "warn"
