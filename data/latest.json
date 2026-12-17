@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "mode": "live",
-  "updated_at_jst": "2026-12-17T10:57+09:00",
+  "updated_at_jst": "2026-12-17T11:52+09:00",
   "vix": {
     "value": 23.75,
     "level": "warn"
   },
   "metrics_5d": {
-    "dxy_pct": 1.76,
-    "oil_pct": -3.46
+    "dxy_pct": 1.73,
+    "oil_pct": -2.99
   },
   "regime": {
     "primary_quadrant": "Q3_CASH_PANIC",
@@ -19,16 +19,16 @@
   "timeframes": {
     "1h": {
       "tf": "1h",
-      "bar_time_utc": "2026-12-17T00:00+00:00",
-      "bar_time_jst": "2026-12-17T09:00+09:00",
+      "bar_time_utc": "2026-12-17T01:00+00:00",
+      "bar_time_jst": "2026-12-17T10:00+09:00",
       "ranking": [
         {
           "key": "DX",
           "name": "ドル指数",
           "group": "cash",
           "source": "DX-Y.NYB",
-          "x": 1.476,
-          "v": -0.054,
+          "x": 1.392,
+          "v": -0.166,
           "stale": false
         },
         {
@@ -36,62 +36,8 @@
           "name": "原油 (WTI)",
           "group": "infl",
           "source": "CL=F",
-          "x": 1.208,
-          "v": 0.207,
-          "stale": false
-        },
-        {
-          "key": "ES",
-          "name": "S&P500",
-          "group": "offense",
-          "source": "ES=F",
-          "x": 0.476,
-          "v": 0.316,
-          "stale": false
-        },
-        {
-          "key": "HG",
-          "name": "銅 (Copper)",
-          "group": "offense",
-          "source": "HG=F",
-          "x": 0.051,
-          "v": 0.179,
-          "stale": false
-        },
-        {
-          "key": "BTC",
-          "name": "BTC",
-          "group": "offense",
-          "source": "BTC-USD",
-          "x": -0.325,
-          "v": 0.356,
-          "stale": false
-        },
-        {
-          "key": "ZT",
-          "name": "米2年債",
-          "group": "defense",
-          "source": "ZT=F",
-          "x": -0.348,
-          "v": -0.251,
-          "stale": false
-        },
-        {
-          "key": "GC",
-          "name": "金 (Gold)",
-          "group": "defense",
-          "source": "GC=F",
-          "x": -0.471,
-          "v": 0.487,
-          "stale": false
-        },
-        {
-          "key": "ZN",
-          "name": "米10年債",
-          "group": "defense",
-          "source": "ZN=F",
-          "x": -0.668,
-          "v": -0.209,
+          "x": 1.338,
+          "v": 0.164,
           "stale": false
         },
         {
@@ -99,39 +45,93 @@
           "name": "NASDAQ",
           "group": "offense",
           "source": "NQ=F",
-          "x": null,
-          "v": null,
-          "stale": true
+          "x": 0.615,
+          "v": 0.116,
+          "stale": false
+        },
+        {
+          "key": "ES",
+          "name": "S&P500",
+          "group": "offense",
+          "source": "ES=F",
+          "x": 0.467,
+          "v": 0.103,
+          "stale": false
+        },
+        {
+          "key": "HG",
+          "name": "銅 (Copper)",
+          "group": "offense",
+          "source": "HG=F",
+          "x": 0.21,
+          "v": 0.144,
+          "stale": false
+        },
+        {
+          "key": "BTC",
+          "name": "BTC",
+          "group": "offense",
+          "source": "BTC-USD",
+          "x": -0.104,
+          "v": 0.326,
+          "stale": false
+        },
+        {
+          "key": "GC",
+          "name": "金 (Gold)",
+          "group": "defense",
+          "source": "GC=F",
+          "x": -0.351,
+          "v": 0.47,
+          "stale": false
+        },
+        {
+          "key": "ZT",
+          "name": "米2年債",
+          "group": "defense",
+          "source": "ZT=F",
+          "x": -0.381,
+          "v": -0.088,
+          "stale": false
+        },
+        {
+          "key": "ZN",
+          "name": "米10年債",
+          "group": "defense",
+          "source": "ZN=F",
+          "x": -0.706,
+          "v": -0.119,
+          "stale": false
         }
       ],
       "ccy_ranking": [
         {
           "ccy": "USD",
-          "s": 0.694
+          "s": 0.615
         },
         {
           "ccy": "JPY",
-          "s": 0.387
+          "s": 0.361
         },
         {
           "ccy": "MXN",
-          "s": 0.343
-        },
-        {
-          "ccy": "CHF",
-          "s": 0.185
-        },
-        {
-          "ccy": "CAD",
-          "s": 0.117
+          "s": 0.298
         },
         {
           "ccy": "AUD",
-          "s": -0.075
+          "s": 0.149
+        },
+        {
+          "ccy": "CAD",
+          "s": 0.128
+        },
+        {
+          "ccy": "CHF",
+          "s": 0.123
         },
         {
           "ccy": "GBP",
-          "s": -0.344
+          "s": -0.325
         },
         {
           "ccy": "NZD",
@@ -139,16 +139,11 @@
         },
         {
           "ccy": "EUR",
-          "s": -0.901
+          "s": -0.943
         }
       ],
       "maps": {
         "panel1_macro": [
-          {
-            "t": "2026-12-17T02:00+09:00",
-            "x": -0.262,
-            "y": -0.762
-          },
           {
             "t": "2026-12-17T03:00+09:00",
             "x": -0.087,
@@ -183,14 +178,14 @@
             "t": "2026-12-17T09:00+09:00",
             "x": 0.13,
             "y": -0.58
+          },
+          {
+            "t": "2026-12-17T10:00+09:00",
+            "x": 0.231,
+            "y": -0.546
           }
         ],
         "panel2_dollar_infl": [
-          {
-            "t": "2026-12-17T02:00+09:00",
-            "x": 1.525,
-            "y": 0.089
-          },
           {
             "t": "2026-12-17T03:00+09:00",
             "x": 1.609,
@@ -225,14 +220,14 @@
             "t": "2026-12-17T09:00+09:00",
             "x": 1.476,
             "y": 0.415
+          },
+          {
+            "t": "2026-12-17T10:00+09:00",
+            "x": 1.392,
+            "y": 0.549
           }
         ],
         "panel3_quality": [
-          {
-            "t": "2026-12-17T02:00+09:00",
-            "x": -0.853,
-            "y": -0.404
-          },
           {
             "t": "2026-12-17T03:00+09:00",
             "x": -0.874,
@@ -267,14 +262,14 @@
             "t": "2026-12-17T09:00+09:00",
             "x": -0.561,
             "y": 0.138
+          },
+          {
+            "t": "2026-12-17T10:00+09:00",
+            "x": -0.4,
+            "y": 0.248
           }
         ],
         "panel4_fx": [
-          {
-            "t": "2026-12-17T02:00+09:00",
-            "x": -0.664,
-            "y": 1.585
-          },
           {
             "t": "2026-12-17T03:00+09:00",
             "x": -0.503,
@@ -309,6 +304,11 @@
             "t": "2026-12-17T09:00+09:00",
             "x": -0.526,
             "y": 1.316
+          },
+          {
+            "t": "2026-12-17T10:00+09:00",
+            "x": -0.37,
+            "y": 1.248
           }
         ]
       },
@@ -344,6 +344,15 @@
           "source": "CL=F",
           "x": 0.252,
           "v": 1.175,
+          "stale": false
+        },
+        {
+          "key": "NQ",
+          "name": "NASDAQ",
+          "group": "offense",
+          "source": "NQ=F",
+          "x": 0.187,
+          "v": 0.228,
           "stale": false
         },
         {
@@ -390,15 +399,6 @@
           "x": -0.807,
           "v": -0.219,
           "stale": false
-        },
-        {
-          "key": "NQ",
-          "name": "NASDAQ",
-          "group": "offense",
-          "source": "NQ=F",
-          "x": null,
-          "v": null,
-          "stale": true
         }
       ],
       "ccy_ranking": [
@@ -621,8 +621,8 @@
           "name": "ドル指数",
           "group": "cash",
           "source": "DX-Y.NYB",
-          "x": 1.027,
-          "v": -0.208,
+          "x": 1.021,
+          "v": -0.211,
           "stale": false
         },
         {
@@ -630,8 +630,8 @@
           "name": "米10年債",
           "group": "defense",
           "source": "ZN=F",
-          "x": 0.546,
-          "v": 0.759,
+          "x": 0.524,
+          "v": 0.747,
           "stale": false
         },
         {
@@ -639,8 +639,8 @@
           "name": "米2年債",
           "group": "defense",
           "source": "ZT=F",
-          "x": 0.278,
-          "v": 0.707,
+          "x": 0.258,
+          "v": 0.698,
           "stale": false
         },
         {
@@ -648,8 +648,8 @@
           "name": "NASDAQ",
           "group": "offense",
           "source": "NQ=F",
-          "x": -0.282,
-          "v": -0.145,
+          "x": -0.262,
+          "v": -0.135,
           "stale": false
         },
         {
@@ -657,8 +657,8 @@
           "name": "金 (Gold)",
           "group": "defense",
           "source": "GC=F",
-          "x": -0.339,
-          "v": 0.208,
+          "x": -0.325,
+          "v": 0.215,
           "stale": false
         },
         {
@@ -666,8 +666,8 @@
           "name": "原油 (WTI)",
           "group": "infl",
           "source": "CL=F",
-          "x": -0.527,
-          "v": -0.16,
+          "x": -0.513,
+          "v": -0.153,
           "stale": false
         },
         {
@@ -675,8 +675,8 @@
           "name": "S&P500",
           "group": "offense",
           "source": "ES=F",
-          "x": -0.603,
-          "v": -0.303,
+          "x": -0.587,
+          "v": -0.295,
           "stale": false
         },
         {
@@ -693,8 +693,8 @@
           "name": "銅 (Copper)",
           "group": "offense",
           "source": "HG=F",
-          "x": -1.107,
-          "v": 0.011,
+          "x": -1.09,
+          "v": 0.019,
           "stale": false
         }
       ],
@@ -775,8 +775,8 @@
           },
           {
             "t": "2026-12-16T09:00+09:00",
-            "x": -0.826,
-            "y": 0.148
+            "x": -0.814,
+            "y": 0.142
           }
         ],
         "panel2_dollar_infl": [
@@ -817,8 +817,8 @@
           },
           {
             "t": "2026-12-16T09:00+09:00",
-            "x": 1.027,
-            "y": -0.616
+            "x": 1.021,
+            "y": -0.601
           }
         ],
         "panel3_quality": [
@@ -859,8 +859,8 @@
           },
           {
             "t": "2026-12-16T09:00+09:00",
-            "x": -0.225,
-            "y": -0.62
+            "x": -0.236,
+            "y": -0.594
           }
         ],
         "panel4_fx": [
