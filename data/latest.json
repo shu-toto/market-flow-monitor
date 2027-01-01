@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "mode": "live",
-  "updated_at_jst": "2027-01-01T11:17+09:00",
+  "updated_at_jst": "2027-01-01T12:58+09:00",
   "vix": {
     "value": 17.68,
     "level": "normal"
@@ -26,27 +26,9 @@
   "timeframes": {
     "1h": {
       "tf": "1h",
-      "bar_time_utc": "2027-01-01T01:00+00:00",
-      "bar_time_jst": "2027-01-01T10:00+09:00",
+      "bar_time_utc": "2027-01-01T02:00+00:00",
+      "bar_time_jst": "2027-01-01T11:00+09:00",
       "ranking": [
-        {
-          "key": "HG",
-          "name": "銅 (Copper)",
-          "group": "offense",
-          "source": "HG=F",
-          "x": 1.552,
-          "v": 0.212,
-          "stale": false
-        },
-        {
-          "key": "CL",
-          "name": "原油 (WTI)",
-          "group": "infl",
-          "source": "CL=F",
-          "x": 1.124,
-          "v": -0.44,
-          "stale": false
-        },
         {
           "key": "DX",
           "name": "ドル指数",
@@ -57,13 +39,40 @@
           "stale": false
         },
         {
+          "key": "BTC",
+          "name": "BTC",
+          "group": "offense",
+          "source": "BTC-USD",
+          "x": -1.03,
+          "v": -0.583,
+          "stale": false
+        },
+        {
+          "key": "HG",
+          "name": "銅 (Copper)",
+          "group": "offense",
+          "source": "HG=F",
+          "x": 1.552,
+          "v": 0.212,
+          "stale": true
+        },
+        {
+          "key": "CL",
+          "name": "原油 (WTI)",
+          "group": "infl",
+          "source": "CL=F",
+          "x": 1.124,
+          "v": -0.44,
+          "stale": true
+        },
+        {
           "key": "GC",
           "name": "金 (Gold)",
           "group": "defense",
           "source": "GC=F",
           "x": 0.756,
           "v": 0.109,
-          "stale": false
+          "stale": true
         },
         {
           "key": "NQ",
@@ -72,7 +81,7 @@
           "source": "NQ=F",
           "x": -0.695,
           "v": -0.075,
-          "stale": false
+          "stale": true
         },
         {
           "key": "ES",
@@ -81,16 +90,7 @@
           "source": "ES=F",
           "x": -0.875,
           "v": -0.019,
-          "stale": false
-        },
-        {
-          "key": "BTC",
-          "name": "BTC",
-          "group": "offense",
-          "source": "BTC-USD",
-          "x": -1.102,
-          "v": -0.765,
-          "stale": false
+          "stale": true
         },
         {
           "key": "ZN",
@@ -99,7 +99,7 @@
           "source": "ZN=F",
           "x": -1.551,
           "v": -0.119,
-          "stale": false
+          "stale": true
         },
         {
           "key": "ZT",
@@ -108,54 +108,49 @@
           "source": "ZT=F",
           "x": -1.814,
           "v": -0.392,
-          "stale": false
+          "stale": true
         }
       ],
       "ccy_ranking": [
         {
           "ccy": "USD",
-          "s": 0.637
+          "s": 0.653
         },
         {
           "ccy": "MXN",
-          "s": 0.543
+          "s": 0.56
         },
         {
           "ccy": "GBP",
-          "s": 0.245
+          "s": 0.262
         },
         {
           "ccy": "AUD",
-          "s": 0.067
+          "s": 0.012
         },
         {
           "ccy": "CAD",
-          "s": -0.065
+          "s": -0.132
         },
         {
           "ccy": "CHF",
-          "s": -0.23
+          "s": -0.213
         },
         {
           "ccy": "JPY",
-          "s": -0.246
+          "s": -0.229
         },
         {
           "ccy": "NZD",
-          "s": -0.474
+          "s": -0.455
         },
         {
           "ccy": "EUR",
-          "s": -0.476
+          "s": -0.459
         }
       ],
       "maps": {
         "panel1_macro": [
-          {
-            "t": "2027-01-01T03:00+09:00",
-            "x": -0.102,
-            "y": -0.545
-          },
           {
             "t": "2027-01-01T04:00+09:00",
             "x": -0.117,
@@ -194,11 +189,6 @@
         ],
         "panel2_dollar_infl": [
           {
-            "t": "2027-01-01T03:00+09:00",
-            "x": 0.671,
-            "y": 1.196
-          },
-          {
             "t": "2027-01-01T04:00+09:00",
             "x": 0.744,
             "y": 1.208
@@ -235,11 +225,6 @@
           }
         ],
         "panel3_quality": [
-          {
-            "t": "2027-01-01T03:00+09:00",
-            "x": 0.781,
-            "y": 1.628
-          },
           {
             "t": "2027-01-01T04:00+09:00",
             "x": 0.599,
@@ -278,11 +263,6 @@
         ],
         "panel4_fx": [
           {
-            "t": "2027-01-01T03:00+09:00",
-            "x": 0.61,
-            "y": 0.562
-          },
-          {
             "t": "2027-01-01T04:00+09:00",
             "x": 0.591,
             "y": 0.618
@@ -315,6 +295,11 @@
           {
             "t": "2027-01-01T10:00+09:00",
             "x": 0.034,
+            "y": 0.752
+          },
+          {
+            "t": "2027-01-01T11:00+09:00",
+            "x": -0.0,
             "y": 0.752
           }
         ]
